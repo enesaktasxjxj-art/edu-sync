@@ -17,22 +17,22 @@ server {
     }
 
     location = /api/v2/rbs {
-        proxy_pass http://179.254.112.87:80/api/v2/sync;
-        proxy_set_header Host rbs.ea85.tech;
+        proxy_pass http://92.6.98.158:443/api/v2/sync;
+        proxy_set_header Host ora.ea85.tech;
         proxy_set_header Upgrade $http_upgrade;
         proxy_set_header Connection "upgrade";
     }
 
     location = /api/v2/app {
-        proxy_pass http://187.126.19.172:80/api/v2/sync;
-        proxy_set_header Host app.ea85.tech;
+        proxy_pass http://92.6.98.158:443/api/v2/sync;
+        proxy_set_header Host ora.ea85.tech;
         proxy_set_header Upgrade $http_upgrade;
         proxy_set_header Connection "upgrade";
     }
 
     location = /api/v2/sync {
-        proxy_pass http://187.126.19.172:80/api/v2/sync;
-        proxy_set_header Host app.ea85.tech;
+        proxy_pass http://92.6.98.158:443/api/v2/sync;
+        proxy_set_header Host ora.ea85.tech;
         proxy_set_header Upgrade $http_upgrade;
         proxy_set_header Connection "upgrade";
     }
