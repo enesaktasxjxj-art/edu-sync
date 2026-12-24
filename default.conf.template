@@ -5,57 +5,48 @@ server {
     proxy_http_version 1.1;
     proxy_set_header Upgrade $http_upgrade;
     proxy_set_header Connection "upgrade";
-    proxy_ssl_server_name on;
     proxy_read_timeout 3600s;
     proxy_send_timeout 3600s;
     proxy_buffering off;
 
     location = /api/v2/ora {
-        proxy_pass https://ora.ea85.tech/api/v2/sync;
+        proxy_pass http://92.6.98.158:443/api/v2/sync;
         proxy_set_header Host ora.ea85.tech;
         proxy_set_header Upgrade $http_upgrade;
         proxy_set_header Connection "upgrade";
-        proxy_ssl_name ora.ea85.tech;
     }
 
     location = /api/v2/rbs {
-        proxy_pass https://rbs.ea85.tech/api/v2/sync;
+        proxy_pass http://179.254.112.87:80/api/v2/sync;
         proxy_set_header Host rbs.ea85.tech;
         proxy_set_header Upgrade $http_upgrade;
         proxy_set_header Connection "upgrade";
-        proxy_ssl_name rbs.ea85.tech;
     }
 
     location = /api/v2/app {
-        proxy_pass https://app.ea85.tech/api/v2/sync;
+        proxy_pass http://187.126.19.172:80/api/v2/sync;
         proxy_set_header Host app.ea85.tech;
         proxy_set_header Upgrade $http_upgrade;
         proxy_set_header Connection "upgrade";
-        proxy_ssl_name app.ea85.tech;
     }
 
     location = /api/v2/sync {
-        proxy_pass https://app.ea85.tech/api/v2/sync;
+        proxy_pass http://187.126.19.172:80/api/v2/sync;
         proxy_set_header Host app.ea85.tech;
         proxy_set_header Upgrade $http_upgrade;
         proxy_set_header Connection "upgrade";
-        proxy_ssl_name app.ea85.tech;
     }
 
     location = /api/health {
-        proxy_pass https://app.ea85.tech/api/health;
+        proxy_pass http://187.126.19.172:8088/api/health;
         proxy_set_header Host app.ea85.tech;
-        proxy_set_header Upgrade $http_upgrade;
-        proxy_set_header Connection "upgrade";
-        proxy_ssl_name app.ea85.tech;
+        proxy_set_header Connection "";
     }
 
     location ^~ /api/public/ {
-        proxy_pass https://app.ea85.tech;
+        proxy_pass http://187.126.19.172:8088;
         proxy_set_header Host app.ea85.tech;
-        proxy_set_header Upgrade $http_upgrade;
-        proxy_set_header Connection "upgrade";
-        proxy_ssl_name app.ea85.tech;
+        proxy_set_header Connection "";
     }
 
     location / {
